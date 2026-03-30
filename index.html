@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whiskey & Wine Saloon | Monticello, IN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--dark:#1a1a1a;--charcoal:#2c2c2c;--cream:#f5f0e8}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#111;color:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;transition:all .4s ease;padding:20px 40px}
+nav.scrolled{background:rgba(20,20,20,.96);backdrop-filter:blur(12px);padding:14px 40px;box-shadow:0 2px 20px rgba(0,0,0,.5)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;letter-spacing:1px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(15,15,15,.98);z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:2rem;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:24px;right:30px;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* HERO */
+.hero{height:100vh;position:relative;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center}
+.hero-slide.active{opacity:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,rgba(0,0,0,.6) 100%)}
+.hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.hero-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:1.1;margin-bottom:20px;opacity:0;transform:translateY(30px);animation:fadeUp .8s .6s forwards}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.8);letter-spacing:2px;margin-bottom:36px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .9s forwards}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s 1.1s forwards}
+.btn-primary{background:var(--gold);color:#111;padding:14px 32px;border:none;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-primary:hover{background:#e0bb60;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;padding:14px 32px;border:2px solid rgba(255,255,255,.6);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-outline:hover{border-color:#fff;transform:translateY(-2px)}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* STATS STRIP */
+.stats{background:var(--gold);padding:30px 40px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-item h3{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#111}
+.stat-item p{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:#333;margin-top:4px}
+
+/* ABOUT */
+.about{padding:100px 40px;background:#111}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:520px;object-fit:cover}
+.about-img-accent{position:absolute;bottom:-20px;right:-20px;width:200px;height:200px;border:3px solid var(--gold);z-index:-1}
+.about-text .label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.about-text h2{font-family:'Playfair Display',serif;font-size:2.8rem;line-height:1.2;margin-bottom:24px}
+.about-text p{color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:20px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.feature-card{background:#1e1e1e;padding:20px;border-left:3px solid var(--gold);transition:transform .3s}
+.feature-card:hover{transform:translateY(-4px)}
+.feature-card h4{font-size:.9rem;margin-bottom:6px;color:var(--gold)}
+.feature-card p{font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.5}
+
+/* GALLERY */
+.gallery{padding:80px 40px;background:#0e0e0e}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header .label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:2.8rem}
+.gallery-mosaic{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:12px}
+.gallery-item{overflow:hidden;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item:nth-child(1){grid-column:span 2;height:340px}
+.gallery-item:nth-child(2){height:340px}
+.gallery-item:nth-child(3){height:260px}
+.gallery-item:nth-child(4){height:260px}
+.gallery-item:nth-child(5){height:260px}
+
+/* MENU */
+.menu-section{padding:100px 40px;background:#111}
+.menu-tabs{display:flex;justify-content:center;gap:0;margin-bottom:50px;flex-wrap:wrap}
+.tab-btn{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:12px 28px;cursor:pointer;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.tab-btn:hover,.tab-btn.active{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.tab-content{display:none;max-width:900px;margin:0 auto}
+.tab-content.active{display:block}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.menu-card{background:#1a1a1a;padding:22px;border-bottom:2px solid transparent;transition:all .3s;position:relative}
+.menu-card:hover{border-bottom-color:var(--gold)}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.menu-card h4{font-size:1rem;font-weight:600;flex:1;padding-right:16px}
+.menu-card .price{color:var(--gold);font-weight:700;font-size:1rem;white-space:nowrap}
+.menu-card p{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5}
+
+/* TESTIMONIAL */
+.testimonial{padding:100px 40px;background:#0a0a0a}
+.testimonial-inner{max-width:800px;margin:0 auto;text-align:center}
+.quote-mark{font-family:'Playfair Display',serif;font-size:6rem;color:var(--gold);line-height:.5;margin-bottom:20px}
+.testimonial blockquote{font-family:'Playfair Display',serif;font-size:1.6rem;line-height:1.6;color:rgba(255,255,255,.9);font-style:italic;margin-bottom:24px}
+.testimonial cite{color:var(--gold);font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+
+/* CONTACT */
+.contact{padding:100px 40px;background:#111}
+.contact-inner{max-width:1000px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.contact-card{background:#1a1a1a;padding:36px 28px;text-align:center;transition:transform .3s}
+.contact-card:hover{transform:translateY(-6px)}
+.contact-card .icon{font-size:2rem;margin-bottom:16px}
+.contact-card h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:10px;color:var(--gold)}
+.contact-card p,.contact-card a{color:rgba(255,255,255,.7);font-size:.9rem;text-decoration:none;line-height:1.6}
+.contact-card a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{background:#0a0a0a;padding:30px 40px;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+footer p{color:rgba(255,255,255,.35);font-size:.8rem}
+footer span{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-inner{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .gallery-mosaic{grid-template-columns:1fr 1fr}
+  .gallery-item:nth-child(1){grid-column:span 2}
+  .contact-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .gallery-mosaic{grid-template-columns:1fr}
+  .gallery-item:nth-child(1){grid-column:span 1;height:240px}
+  .gallery-item{height:220px!important}
+  .about,.menu-section,.contact{padding:60px 20px}
+  .about-img{height:300px}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Whiskey <span>&</span> Wine</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-slide active" id="slide0"></div>
+  <div class="hero-slide" id="slide1"></div>
+  <div class="hero-slide" id="slide2"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Monticello, Indiana</div>
+    <h1 class="hero-title">Whiskey <span>&</span> Wine<br>Saloon</h1>
+    <p class="hero-sub">Voted Best Pizza & Best Bar — Right on Lake Tippecanoe</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><h3>500+</h3><p>Happy Guests</p></div>
+    <div class="stat-item"><h3>#1</h3><p>Best Pizza Voted</p></div>
+    <div class="stat-item"><h3>Lake</h3><p>Tippecanoe Views</p></div>
+    <div class="stat-item"><h3>Live</h3><p>Entertainment</p></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner reveal">
+    <div class="about-img-wrap">
+      <img src="photo2.jpg" alt="Whiskey and Wine Saloon interior" class="about-img">
+      <div class="about-img-accent"></div>
+    </div>
+    <div class="about-text">
+      <div class="label">Our Story</div>
+      <h2>Monticello's Place to Be</h2>
+      <p>Nestled near the shores of Lake Tippecanoe, Whiskey & Wine Saloon is White County's most beloved bar and restaurant. Voted Best Pizza and Best Bar, we serve up bold flavors, cold drinks, and good times every week.</p>
+      <p>Whether you're stopping in for a loaded tenderloin, a homemade pizza, or wings with the crew — you'll feel the energy the moment you walk through our doors.</p>
+      <div class="features">
+        <div class="feature-card"><h4>Homemade Pizza</h4><p>Hand-crafted small & large pies with specialty options</p></div>
+        <div class="feature-card"><h4>Award-Winning Bar</h4><p>Voted Best Bar in the region year after year</p></div>
+        <div class="feature-card"><h4>Live Entertainment</h4><p>Music, events & a crowd that brings the energy</p></div>
+        <div class="feature-card"><h4>Lakeside Vibes</h4><p>Minutes from Lake Tippecanoe — the perfect escape</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-header reveal">
+    <div class="label">The Experience</div>
+    <h2>Good Times, Great Food</h2>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gallery-item"><img src="photo1.jpg" alt="Whiskey and Wine Saloon food and drinks"></div>
+    <div class="gallery-item"><img src="photo5.jpg" alt="Bar atmosphere"></div>
+    <div class="gallery-item"><img src="photo6.jpg" alt="Food at Whiskey Wine Saloon"></div>
+    <div class="gallery-item"><img src="photo7.jpg" alt="Inside the saloon"></div>
+    <div class="gallery-item"><img src="photo2.jpg" alt="Whiskey Wine Saloon Monticello"></div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <div class="label">What We Serve</div>
+    <h2>The Menu</h2>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="showTab('appetizers',this)">Appetizers</button>
+    <button class="tab-btn" onclick="showTab('meals',this)">Saloon Meals</button>
+    <button class="tab-btn" onclick="showTab('pizza',this)">Pizza</button>
+    <button class="tab-btn" onclick="showTab('wings',this)">Wings</button>
+  </div>
+
+  <div class="tab-content active" id="appetizers">
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-card-top"><h4>Appetizer Sampler</h4><span class="price">$20.00</span></div><p>Pretzel fries, mozzarella sticks, breadsticks, onion rings, breaded mushrooms, pickle chips, mac & cheese bites, and jalapeño cheese curds</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Ultimate Nachos</h4><span class="price">$15.95</span></div><p>Choice of chicken or beef, topped with cheese, lettuce, tomato, onion, jalapeños, salsa & sour cream</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Bread Sticks</h4><span class="price">$8.95</span></div><p>Fresh baked breadsticks — a crowd favorite</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Fried Mushrooms</h4><span class="price">$8.95</span></div><p>Golden breaded mushrooms, perfectly fried</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Jalapeño Cheese Curds</h4><span class="price">$8.95</span></div><p>Spicy and gooey — the perfect bar snack</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Mozzarella Sticks</h4><span class="price">$8.95</span></div><p>Classic, crispy, melty mozzarella sticks</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Onion Rings</h4><span class="price">$8.95</span></div><p>Crispy battered onion rings</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Pickle Chips</h4><span class="price">$8.95</span></div><p>Fried pickle chips — tangy and crunchy</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Pretzel Bites</h4><span class="price">$8.95</span></div><p>Warm soft pretzel bites with dipping sauce</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Loaded Fries</h4><span class="price">$8.95</span></div><p>Cheese, bacon & ranch dressing piled high</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Basket of French Fries</h4><span class="price">$5.95</span></div><p>Classic golden fries</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Tator Tots</h4><span class="price">$5.95</span></div><p>Crispy tots, simple and satisfying</p></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="meals">
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-card-top"><h4>Shipwreck</h4><span class="price">$14.95</span></div><p>Grilled steak seasoned with Cajun spices, topped with cheddar & Swiss cheese, French fries & jalapeño ranch</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Tenderloin</h4><span class="price">$14.95</span></div><p>Huge breaded tenderloin served with lettuce, tomato & mayo</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Cheeseburger ½ lb</h4><span class="price">$14.95</span></div><p>Half-pound burger topped with American cheese, lettuce, tomato, pickles & onions</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Pulled Pork</h4><span class="price">$14.95</span></div><p>Tender smoked pork tossed in sweet BBQ sauce, served on a brioche bun</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>BLT Sandwich</h4><span class="price">$14.95</span></div><p>Classic bacon, lettuce & tomato on your choice of bread</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Chicken Wrap</h4><span class="price">$14.95</span></div><p>Grilled chicken in a honey wheat tortilla with shredded cheese, lettuce & tomato, served with your choice of sauce</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>BLT Wrap</h4><span class="price">$14.95</span></div><p>Smoked bacon, lettuce, tomato & mayo in a honey wheat tortilla</p></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="pizza">
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-card-top"><h4>Large Pizza</h4><span class="price">$22.95</span></div><p>Homemade large pie — choose your toppings and specialty style</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Small Pizza</h4><span class="price">$18.95</span></div><p>Homemade small pie — perfect for one or two</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Crustless Pizza</h4><span class="price">$9.95</span></div><p>Choose up to three toppings on our crustless option</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>Specialty Pizzas</h4><span class="price">Custom</span></div><p>Taco Pizza, BBQ Chicken, Supreme, Veggie, Meat Lovers, Hawaiian — ask your server for pricing</p></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="wings">
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-card-top"><h4>8 Wings</h4><span class="price">$10.95</span></div><p>8 crispy wings tossed in your choice of sauce</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>12 Wings</h4><span class="price">$14.95</span></div><p>12 wings — great for sharing or not</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>24 Wings</h4><span class="price">$26.95</span></div><p>Game day ready — 24 wings, your sauce</p></div>
+      <div class="menu-card"><div class="menu-card-top"><h4>50 Wings</h4><span class="price">$52.95</span></div><p>Feed the whole crew — 50 wings party pack</p></div>
+    </div>
+    <div style="max-width:900px;margin:30px auto 0;padding:20px;background:#1a1a1a">
+      <p style="color:rgba(255,255,255,.6);font-size:.85rem;text-align:center">Sauces: Hot · Mango Habanero · Bourbon Sriracha · Ranch · Jalapeño Ranch · Blue Cheese · Garlic Parmesan · Marinara</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <div class="quote-mark">"</div>
+    <blockquote>The food was pretty good, the entertainment was really good. Friendly people, bar service was awesome. Had a great time — would definitely go back.</blockquote>
+    <cite>— Verified TripAdvisor Guest</cite>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal">
+      <div class="label">Come See Us</div>
+      <h2>Find Whiskey & Wine Saloon</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h4>Location</h4>
+        <a href="https://www.google.com/maps/search/?api=1&query=4986+E+White+Point+Dr+Monticello+IN+47960" target="_blank">4986 E White Point Dr<br>Monticello, IN 47960</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h4>Call Us</h4>
+        <a href="tel:5745838200">(574) 583-8200</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h4>Hours</h4>
+        <p>Thu 3PM – 9:30PM<br>Fri–Sat 3PM – 12AM<br>Sun 12PM – 9:30PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Whiskey & Wine Saloon</span> · Monticello, Indiana · (574) 583-8200</p>
+</footer>
+
+<script>
+// Hero slideshow
+const slides=['photo1.jpg','photo5.jpg','photo6.jpg'];
+slides.forEach((s,i)=>{document.getElementById('slide'+i).style.backgroundImage=`url(${s})`});
+let cur=0;
+setInterval(()=>{document.querySelectorAll('.hero-slide')[cur].classList.remove('active');cur=(cur+1)%slides.length;document.querySelectorAll('.hero-slide')[cur].classList.add('active')},5000);
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60)});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('mobileClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Tabs
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
